@@ -1,0 +1,16 @@
+[server]
+enableStaticServing = true
+
+[theme]
+primaryColor = "#EDAFB8"
+backgroundColor = "#FAF8F5"
+secondaryBackgroundColor = "#DEDBD2"
+textColor = "#4A5759"
+font = "Fredoka, GoogleSans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+dataframeHeaderBackgroundColor = "#EDAFB8"
+dataframeBorderColor = "#DEDBD2"
+
+[[theme.fontFaces]]
+family = "GoogleSans"
+url = "app/static/GoogleSans.ttf"
+style = "normal"
