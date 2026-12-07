@@ -12,7 +12,7 @@ st.html("""
     @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Henny+Penny&display=swap');
     @import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
 
-    /* --- 1. ฟอนต์หลัก --- */
+    /* --- 1. Default Font --- */
     html, body, .stApp,
     [data-testid="stAppViewContainer"],
     [data-testid="stSidebar"],
@@ -23,7 +23,7 @@ st.html("""
         color: #4A5759;
     }
 
-    /* --- 2. ฟอนต์หัวข้อ (อังกฤษ: Henny Penny -> ไทย: GoogleSans) --- */
+    /* --- 2. Heading Font (English: Henny Penny, Thai: GoogleSans) --- */
     h1, h2, h3, .header-title,
     [data-testid="stMarkdownContainer"] h1,
     [data-testid="stMarkdownContainer"] h2,
@@ -32,7 +32,7 @@ st.html("""
         letter-spacing: 1px;
     }
 
-    /* --- 3. จัดลำดับชั้นให้พื้นหลัง --- */
+    /* --- 3. Layer Order --- */
     [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:not(:has(.pixel-bg)) {
         position: relative;
         z-index: 2;
@@ -45,7 +45,7 @@ st.html("""
         overflow: visible;
     }
 
-    /* --- 4. กล่องพื้นหลัง Pixel Art เคลื่อนไหว (Pure CSS) --- */
+    /* --- 4. Animated pixel art --- */
     .pixel-bg {
         position: fixed;
         top: 0;
@@ -66,7 +66,7 @@ st.html("""
         animation: pixelFloat 7s ease-in-out infinite;
     }
 
-    /* โน้ตเดี่ยว ♪ (ชมพูตุ่น) */
+    /* Quaver ♪ (pink) */
     .pixel-bg .px-1 {
         top: 12%; left: 6%;
         color: #EDAFB8;
@@ -82,7 +82,7 @@ st.html("""
             10px 40px, 15px 40px, 20px 40px;
     }
 
-    /* โน้ตคู่ ♫ (เขียวเสจ) */
+    /* Beamed quavers ♫ (green) */
     .pixel-bg .px-2 {
         top: 16%; right: 8%;
         color: #B0C4B1;
@@ -98,7 +98,7 @@ st.html("""
             5px 40px, 10px 40px, 15px 40px;
     }
 
-    /* ตัวอักษร A (เทาเข้มจาง) */
+    /* Letter A (grey) */
     .pixel-bg .px-3 {
         top: 48%; left: 7%;
         color: #4A5759; opacity: 0.3;
@@ -112,7 +112,7 @@ st.html("""
             5px 30px, 25px 30px;
     }
 
-    /* ตัวอักษร ก (ชมพูตุ่น) */
+    /* Character ก (pink) */
     .pixel-bg .px-4 {
         top: 52%; right: 9%;
         color: #EDAFB8;
@@ -127,7 +127,7 @@ st.html("""
             5px 35px, 30px 35px;
     }
 
-    /* ดาวประกาย ✦ (เขียวเสจ) */
+    /* Star ✦ (green) */
     .pixel-bg .px-5 {
         bottom: 18%; left: 10%;
         color: #B0C4B1;
@@ -142,7 +142,7 @@ st.html("""
             15px 30px;
     }
 
-    /* โน้ตเดี่ยว ♪ (เทาเข้มจาง) */
+    /* Quaver ♪ (grey) */
     .pixel-bg .px-6 {
         bottom: 16%; right: 11%;
         color: #4A5759; opacity: 0.3;
@@ -162,7 +162,8 @@ st.html("""
         0%, 100% { transform: translateY(0px) rotate(0deg); }
         50%      { transform: translateY(-18px) rotate(4deg); }
     }
-    /* --- ไอแพด / แท็บเล็ต --- */
+
+    /* --- iPad / Tablet --- */
     @media (max-width: 1024px) {
         .pixel-bg .px-sprite {
             opacity: 0.45;
@@ -173,13 +174,13 @@ st.html("""
         .pixel-bg .px-5 { left: 5%; }
     }
 
-    /* --- มือถือ --- */
+    /* --- Smartphone --- */
     @media (max-width: 640px) {
         .pixel-bg .px-sprite {
             opacity: 0.3;
             zoom: 0.65;
         }
-        /* ซ่อนคู่กลางจอ */
+        /* Hide Center */
         .pixel-bg .px-3,
         .pixel-bg .px-4 {
             display: none;
@@ -190,7 +191,7 @@ st.html("""
         .pixel-bg .px-6 { bottom: 8%; right: 6%; }
     }
 
-    /* --- 5. แบนเนอร์ Text Art ส่วนหัว --- */
+    /* --- 5. Text Art Header Banner --- */
     .header-box {
         border: none;
         background: transparent;
@@ -228,7 +229,7 @@ st.html("""
     font-weight: 600;
     }
 
-    /* --- 6. ปุ่ม Analyze --- */
+    /* --- 6. Analyze Button --- */
     button[data-testid="stBaseButton-primary"],
     button[kind="primary"] {
         font-family: 'Fredoka', 'GoogleSans', sans-serif !important;
@@ -256,7 +257,7 @@ st.html("""
         box-shadow: 0 1px 0 rgba(74, 87, 89, 0.14), 0 2px 6px rgba(74, 87, 89, 0.06) !important;
     }
 
-    /* --- 7. Animation ระหว่างรอวิเคราะห์ --- */
+    /* --- 7. Analyzing Animation --- */
     .pixel-loader {
         display: flex;
         align-items: center;
@@ -308,7 +309,7 @@ st.html("""
         opacity: 0.72;
     }
 
-    /* --- 8. ปุ่ม Download CSV --- */
+    /* --- 8. Download CSV Button --- */
     [data-testid="stDownloadButton"] button {
         font-family: 'Fredoka', 'GoogleSans', sans-serif !important;
         font-size: 1.02rem !important;
@@ -420,7 +421,7 @@ else:
 
 num_words = st.slider('**Number of Words**', min_value=3,max_value=MAX_WORDS,value=10,step=1)
 
-# Button
+# Analyze Button
 is_ready = bool(
     og_lang
     and target_lang
@@ -467,7 +468,7 @@ if analyze_clicked:
         loader_box.empty()
 
 
-# CSV
+# Show DF & Download CSV
 if "df_vocab" in st.session_state:
     st.divider()
     saved_song = st.session_state.get("song_info", "")

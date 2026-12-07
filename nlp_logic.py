@@ -1,5 +1,3 @@
-######
-
 import re
 import pandas as pd
 import streamlit as st
@@ -8,7 +6,6 @@ from google.genai import types, errors
 from pydantic import BaseModel, Field
 from typing import Literal
 
-######
 
 # Setting
 supported_languages = ["Thai", "English", "Chinese", "Japanese", "Korean", "Spanish"]
@@ -179,6 +176,7 @@ def create_vocab_df(vocab_list, og_lang, target_lang):
         )
     return pd.DataFrame(rows)
 
+
 # Sort DF
 CEFR_ORDER = {"A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6}
 def sort_vocab_df(df: pd.DataFrame) -> pd.DataFrame:
@@ -232,4 +230,3 @@ def run_pipeline(og_lang, target_lang, raw_lyric="", raw_url=""):
         raise ValueError("Please enter lyrics or a YouTube URL.")
 
     return create_vocab_df(vocab_list, og_lang, target_lang)
-
